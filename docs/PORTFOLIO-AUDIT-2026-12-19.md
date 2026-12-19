@@ -102,3 +102,6 @@ This is an implementation milestone on the feature branch, **not yet a main-bran
 - **Scrap Yard Simulator main baseline:** merged PR #131 remains the validated Gradle dependency-cache improvement. Do not conflate PR #120's current broader CI failure with the previously green PR #131 validation.
 
 No additional Actions runs were started. The remaining blockers are now explicitly separated into source work, unavailable CI evidence, branch reconciliation, and device/Play Console acceptance.
+
+
+Eldmere procedural sprite regression coverage was extended on PR #17's feature branch (commit `a70f214f25de63a4ea84135eec02c7ecabfbd3f7`): the sprite-assets test now server-renders item, creature and armor fallbacks together and asserts all SVG gradient IDs are unique. The test is wired to the existing `npm run test:sprite-assets` script, but has not been executed in CI or locally. Main does not currently contain the `ItemSprite`/`CreatureSprite` components, so a direct fast-forward/one-file port is not possible; integration requires reconciling the feature branch's broader 83-ahead/36-behind history, not merely cherry-picking the sprite component.

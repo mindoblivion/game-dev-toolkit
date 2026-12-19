@@ -52,3 +52,14 @@ The failed Android job from Scrap Yard Simulator PR #120 was inspected directly.
 - [x] Opened [Scrap Yard Simulator PR #131](https://github.com/mindoblivion/ScrapYard-Simulator/pull/131) to add the official Gradle setup action and dependency caching to Android CI.
 - [ ] Await PR #131's queued CI run [50479621041](https://github.com/mindoblivion/ScrapYard-Simulator/actions/runs/50479621041).
 - [ ] Merge only after the cache setup is validated and the workflow checks pass.
+
+
+### Verified CI improvements merged
+
+- **Eldmere:** PR #19 merged; post-merge main CI [50479549363](https://github.com/mindoblivion/eldmere-rpg/actions/runs/50479549363) passed. The separate Gradle dependency submission also passed [50479548711](https://github.com/mindoblivion/eldmere-rpg/actions/runs/50479548711); one additional run was still in progress at observation time.
+- **Scrap Yard Simulator:** PR #131 merged after both web and Android compile/unit-test jobs passed in [50479621041](https://github.com/mindoblivion/ScrapYard-Simulator/actions/runs/50479621041). A post-merge main CI run [50479783000](https://github.com/mindoblivion/ScrapYard-Simulator/actions/runs/50479783000) was queued at observation time.
+- **Frequency Z3R0:** PR #3 merged after the expanded quality gate passed [50479691446](https://github.com/mindoblivion/Frequency-Z3R0/actions/runs/50479691446), including npm ci, both smoke tests via npm test, lint, production build and npm audit. A post-merge main run [50479787269](https://github.com/mindoblivion/Frequency-Z3R0/actions/runs/50479787269) was queued at observation time.
+- **Sand & Steel:** toolkit integration main/environment checks passed [50479234159](https://github.com/mindoblivion/Sand-and-Steel/actions/runs/50479234159).
+- **USA Commander:** toolkit integration main CI passed [50479256821](https://github.com/mindoblivion/USA-Commander/actions/runs/50479256821).
+
+The above merges do not close physical-device or Play Console acceptance tasks. Frequency Z3R0 now has automated source-change CI, but its documented typecheck backlog and Android packaging remain separate.

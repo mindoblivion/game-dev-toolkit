@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "tools": [
+    {
+      "id": "ponytail",
+      "repository": "DietrichGebert/ponytail",
+      "category": "engineering",
+      "purpose": ["minimal necessary implementation", "repository audit", "code review", "task-to-PR workflow"],
+      "install": "Follow the official repository setup; verify the supported agent and review permissions before enabling automation.",
+      "credentials_required": false,
+      "scope": "selective"
+    },
+    {
+      "id": "rea",
+      "repository": "morluto/rea",
+      "category": "investigation",
+      "purpose": ["authorized software behavior investigation", "evidence-backed feature reconstruction"],
+      "install": "npx rea-agents setup",
+      "credentials_required": false,
+      "scope": "optional-local"
+    },
+    {
+      "id": "hallmark",
+      "repository": "Nutlope/hallmark",
+      "category": "design",
+      "purpose": ["UI design systems", "design critique", "responsive and accessibility checks"],
+      "install": "Follow official repository instructions for the selected agent.",
+      "credentials_required": false,
+      "scope": "selective"
+    },
+    {
+      "id": "graphify",
+      "repository": "Graphify-Labs/graphify",
+      "category": "engineering",
+      "purpose": ["codebase mapping", "dependency and architecture understanding"],
+      "install": "uv tool install graphifyy && graphify install",
+      "requirements": ["Python 3.11.5–3.14", "uv recommended"],
+      "credentials_required": false,
+      "scope": "optional-local"
+    },
+    {
+      "id": "last30days",
+      "repository": "mvanhorn/last30days-skill",
+      "category": "research",
+      "purpose": ["recent community and market research"],
+      "install": "npx skills add mvanhorn/last30days-skill -g",
+      "credentials_required": "Some optional sources require separate credentials",
+      "scope": "research"
+    },
+    {
+      "id": "taste",
+      "repository": "senlindesign/taste-skill",
+      "category": "design",
+      "purpose": ["visual direction", "website and UI critique"],
+      "install": "Follow official installation guide; documented browser workflow uses Playwright MCP.",
+      "credentials_required": false,
+      "scope": "selective"
+    },
+    {
+      "id": "humanizer",
+      "repository": "blader/humanizer",
+      "category": "writing",
+      "purpose": ["natural dialogue", "UI copy", "descriptions and editorial cleanup"],
+      "install": "npx skills add blader/humanizer",
+      "credentials_required": false,
+      "scope": "selective"
+    },
+    {
+      "id": "scrapling",
+      "repository": "D4Vinci/Scrapling",
+      "category": "research",
+      "purpose": ["permitted web extraction", "structured public information collection"],
+      "install": "pip install scrapling; install fetcher/browser extras only when required.",
+      "credentials_required": "Some proxy or remote-browser features may require credentials",
+      "scope": "optional-local"
+    },
+    {
+      "id": "impeccable",
+      "repository": "pbakaus/impeccable",
+      "category": "design",
+      "purpose": ["UI critique", "design polish", "responsive and accessibility audit"],
+      "install": "npx impeccable install",
+      "credentials_required": false,
+      "scope": "selective"
+    },
+    {
+      "id": "diagram-design",
+      "repository": "cathrynlavery/diagram-design",
+      "category": "documentation",
+      "purpose": ["architecture diagrams", "gameplay flows", "system documentation"],
+      "install": "npx skills add cathrynlavery/diagram-design",
+      "credentials_required": false,
+      "scope": "selective"
+    }
+  ]
+}

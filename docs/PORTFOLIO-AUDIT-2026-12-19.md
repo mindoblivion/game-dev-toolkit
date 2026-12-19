@@ -111,3 +111,5 @@ Eldmere procedural sprite regression coverage was extended on PR #17's feature b
 - **ScrapRush PR #8:** workshop project rewards now increment `lifetimeBoltsEarned` as well as spendable Bolts, consistent with the existing codex-reward accounting. Added harness assertions for counter and Bolt Press progress. Commits: `7d2dc1f`, `6b8ae51`. PR remains draft/non-mergeable; harness and Android build are not executed.
 
 - **Scrap Yard Simulator PR #120 follow-up:** corrected the second helper default as well: `applyForecastToMultipliers` now defaults to seed 0 (commit `482a8b8`), matching `generateMarketForecast`. Both default helper paths are covered by the new same-input determinism test. This test is still unexecuted pending a safe validation run.
+
+- **ScrapRush PR #8 regression refinement:** the migration harness now starts Bolt Press at 450 lifetime Bolts, claims the first project, and asserts the +50 reward reaches the 500-Bolt threshold (commit `9dfca7d`). This directly verifies reward-driven progression, not just counter mutation. Still unexecuted pending Java harness and Android validation.

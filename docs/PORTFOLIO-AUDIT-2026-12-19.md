@@ -63,3 +63,23 @@ The failed Android job from Scrap Yard Simulator PR #120 was inspected directly.
 - **USA Commander:** toolkit integration main CI passed [50479256821](https://github.com/mindoblivion/USA-Commander/actions/runs/50479256821).
 
 The above merges do not close physical-device or Play Console acceptance tasks. Frequency Z3R0 now has automated source-change CI, but its documented typecheck backlog and Android packaging remain separate.
+
+
+### Follow-up repository sweep — 2026-12-19
+
+A fresh open-PR inventory and targeted workflow inspection was completed without triggering new Actions runs.
+
+- **Scrap Yard Simulator:** the latest inspected CI run [50479621041](https://github.com/mindoblivion/ScrapYard-Simulator/actions/runs/50479621041) is now complete and green: Android Kotlin compile, Android JVM unit tests, web tests, listing/privacy checks and production build all passed. PR #120 remains open/draft and is not mergeable in the current GitHub snapshot; do not merge based only on this run. The dependency-cache fix in PR #131 is already merged.
+- **Eldmere:** PR #17 remains draft and blocked because its own checklist says the creator's 138-WebP sprite archive is not in the repository. The code can fall back to emoji, but asset-file verification is explicitly skipped until the archive is imported. Keep this open; do not represent the sprites as integrated.
+- **ScrapRush:** PRs #5 (finite storm-duration sanitization), #6 (settings and held-input pause lifecycle), and #8 (persistent workshop project chain) remain open. The latest observed Android run [50292622094](https://github.com/mindoblivion/ScrapRush/actions/runs/50292622094) failed. The job-log download endpoint returned a 404 BlobNotFound response, so the failing step/root cause remains unknown. No merge or rerun was attempted.
+- **Hero Trials:** PR #12 remains open and mergeable in metadata, but its latest recovered-source build [50297297128](https://github.com/mindoblivion/Hero-Trials-Horde-Survivor/actions/runs/50297297128) failed. Its job-log download also returned 404 BlobNotFound. Keep PR #12 unmerged until the failure can be diagnosed and the recovered-source lint, typecheck, tests and build pass. PR #1 remains a draft source-recovery track.
+- **Bloomline:** PRs #1, #3 and #5 remain open; #3 is stacked on #1, and #5 is a draft feature branch. Latest observed Android CI [50294664583](https://github.com/mindoblivion/Bloomline/actions/runs/50294664583) failed, but its job-log download returned 404 BlobNotFound. No source-level failure can be inferred from the run status alone. Do not merge the stack without a reliable green build.
+- **Sand & Steel and USA Commander:** no open PRs were returned in the current inventory; previously recorded main-branch quality gates remain the available evidence. This is not a claim of Play release readiness.
+- **Frequency Z3R0:** no open PRs were returned; PR #3's previously recorded green quality-gate validation remains the available evidence. Android packaging and the typecheck backlog remain outstanding.
+
+#### Safe next steps
+
+1. Restore downloadable CI logs or a reliable runner for ScrapRush, Hero Trials and Bloomline before consuming more Actions minutes.
+2. Import and verify Eldmere's original sprite archive, then complete visual inspection on device.
+3. Review Scrap Yard PR #120's deterministic economy change independently from its green CI run; it is not yet merge-ready according to current PR metadata.
+4. Keep device-only and Play Console acceptance distinct from source/CI checks. No physical-device test or Play Console action was performed in this sweep.

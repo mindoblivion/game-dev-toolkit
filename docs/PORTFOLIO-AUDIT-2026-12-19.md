@@ -1,0 +1,45 @@
+# Portfolio tool rollout and CI triage — 2026-12-19
+
+## Tool rollout
+
+The ten tools were rechecked against their upstream README installation guidance. A blanket Skills CLI command is not sufficient for all tools: REA, Graphify, Impeccable, Taste and Scrapling have additional or host-specific setup requirements.
+
+- [x] Add bootstrap script for portable skills, Impeccable and Graphify.
+- [x] Document optional interactive REA setup and optional Scrapling parser installation.
+- [x] Document Taste host-specific Playwright MCP setup separately.
+- [ ] Run bootstrap in the actual developer workspace; GitHub file APIs cannot do this.
+- [ ] Confirm selected agent host and validate each integration there.
+- [ ] Pin compatible versions after validation.
+
+## Repository evidence
+
+The accessible account currently exposes eight game repositories, plus toolkit and support/asset repositories. Project-specific AGENTS.md guidance has been merged into all eight game repositories. Those merges were documentation-only and did not change runtime code.
+
+Latest observed Actions state during this audit:
+
+| Repository | Latest observed run | Result / interpretation |
+|---|---|---|
+| Eldmere | [50479229254](https://github.com/mindoblivion/eldmere-rpg/actions/runs/50479229254) | In progress on main after toolkit documentation merge; not a completed result |
+| Sand & Steel | [50479234159](https://github.com/mindoblivion/Sand-and-Steel/actions/runs/50479234159) | In progress on main; prior main quality and environment gates passed Dec 18 |
+| Scrap Yard Simulator | [50461623723](https://github.com/mindoblivion/ScrapYard-Simulator/actions/runs/50461623723) | Android release build succeeded; companion CI [50461623642](https://github.com/mindoblivion/ScrapYard-Simulator/actions/runs/50461623642) succeeded |
+| ScrapRush | [50397011480](https://github.com/mindoblivion/ScrapRush/actions/runs/50397011480) | Failed job; previous board records repeated runner-start failures with zero steps and unavailable logs. Do not call this a source failure without executable job evidence |
+| Hero Trials | [50297297128](https://github.com/mindoblivion/Hero-Trials-Horde-Survivor/actions/runs/50297297128) | Failed job on stacked recovery PR #12; logs unavailable through current connector. Main remains recovery documentation, not complete playable Android source |
+| USA Commander | [50479256821](https://github.com/mindoblivion/USA-Commander/actions/runs/50479256821) | In progress on main after toolkit documentation merge; prior main CI passed Dec 18 |
+| Bloomline | [50294664583](https://github.com/mindoblivion/Bloomline/actions/runs/50294664583) | Failed job on PR #5. Previous board records runner-start failures with zero steps and unavailable logs. Do not infer a Kotlin defect from job status alone |
+| Frequency Z3R0 | No Actions runs returned | No CI evidence surfaced; this is not a pass |
+
+## Immediate next actions
+
+1. Restore/diagnose runner execution for ScrapRush, Bloomline and Hero Trials before merging their stacked code PRs.
+2. Preserve Scrap Yard Simulator's green main CI/release baseline and continue physical-device / Play Console gates separately.
+3. Reconcile Eldmere's missing original 138-WebP user-created asset archive before closing asset integration.
+4. Reconcile Hero Trials' latest Base44 source with GitHub recovery branch; keep original Base44 app as fallback until source and offline vertical slice are validated.
+5. Audit Frequency Z3R0 clean-clone CI, typecheck backlog, external asset localization and offline behavior.
+6. Start scoped, evidence-backed improvements; do not add dependencies merely to use a tool.
+
+## Limits
+
+- Workflow logs for several failed jobs were not retrievable through the connected GitHub integration. The run result alone cannot establish the failing step or source root cause.
+- No CI reruns were triggered, to avoid consuming limited Actions capacity.
+- No local developer workstation or coding-agent host is exposed to the GitHub connector. The bootstrap script is prepared but has not been executed.
+- No physical Android device or Play Console was accessed.

@@ -43,3 +43,12 @@ Latest observed Actions state during this audit:
 - No CI reruns were triggered, to avoid consuming limited Actions capacity.
 - No local developer workstation or coding-agent host is exposed to the GitHub connector. The bootstrap script is prepared but has not been executed.
 - No physical Android device or Play Console was accessed.
+
+
+### Follow-up finding — Scrap Yard Android dependency caching
+
+The failed Android job from Scrap Yard Simulator PR #120 was inspected directly. Its web job passed. The Android job failed because Maven Central returned HTTP 429 for Robolectric artifact `org.robolectric:nativeruntime-dist-compat:1.0.20` on all three attempts; the existing retry script was already active. This establishes dependency throttling as the observed failure, not a Kotlin source error.
+
+- [x] Opened [Scrap Yard Simulator PR #131](https://github.com/mindoblivion/ScrapYard-Simulator/pull/131) to add the official Gradle setup action and dependency caching to Android CI.
+- [ ] Await PR #131's queued CI run [50479621041](https://github.com/mindoblivion/ScrapYard-Simulator/actions/runs/50479621041).
+- [ ] Merge only after the cache setup is validated and the workflow checks pass.

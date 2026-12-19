@@ -73,3 +73,10 @@ Additional setup:
 ## Status
 
 The toolkit repository and its initial profiles are committed. This does not install tools into a developer machine or configure an external agent session. Actual project integrations must be made and verified in each target environment.
+
+
+## Installation and portfolio status
+
+- [Tool installation guide](docs/TOOL-INSTALLATION.md)
+- [Workspace bootstrap script](scripts/install-toolkit.sh)
+- [Portfolio audit, 2026-12-19](docs/PORTFOLIO-AUDIT-2026-12-19.md)

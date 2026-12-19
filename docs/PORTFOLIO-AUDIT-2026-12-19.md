@@ -83,3 +83,10 @@ A fresh open-PR inventory and targeted workflow inspection was completed without
 2. Import and verify Eldmere's original sprite archive, then complete visual inspection on device.
 3. Review Scrap Yard PR #120's deterministic economy change independently from its green CI run; it is not yet merge-ready according to current PR metadata.
 4. Keep device-only and Play Console acceptance distinct from source/CI checks. No physical-device test or Play Console action was performed in this sweep.
+
+
+### Eldmere archive-independent visual fallback — 2026-12-19
+
+The missing `eldmere-sprites-webp-import.zip` is no longer treated as a hard runtime dependency. On the existing Eldmere feature branch, a self-contained React/SVG `ProceduralSprite` was added and wired as the missing-image fallback for item icons, creature portraits and armor previews. The optional WebP existence check now reports the procedural fallback as available when the original pack is absent. The PR description and sprite integration guide were updated: original creator artwork remains a future optional art upgrade, not a prerequisite to rendering the UI.
+
+This is an implementation milestone on the feature branch, **not yet a main-branch release milestone**. PR #17 remains draft and non-mergeable. A direct comparison shows the branch has diverged from main (83 commits ahead, 36 behind); it needs careful conflict reconciliation and green CI before merge. No Actions rerun was triggered due limited capacity, and no claim is made that the new fallback has passed automated tests yet. The mobile HUD, inventory, Bounty Board and Character Sheet still require real-device visual/touch acceptance before release.

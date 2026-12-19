@@ -148,3 +148,17 @@ Eight new dependency PRs (#121–#128) were found. All eight are **1 commit ahea
 - **Failed CI:** #123 (@vitejs/plugin-react 6.3.1) and #125 (Vite 8.4.4) were raised separately and each fails `npm ci` due to the other's peer-version requirement. They need a coordinated Vite 8 + plugin-react 6 update, not individual merges.
 - **Failed CI:** #126 (react-dom / @types/react-dom 19.3.0) conflicts with the current React 18 type packages. Do not merge this isolated bump; React and type versions must remain aligned.
 No Dependabot rebases or extra Actions runs were requested in this pass because of the repository's limited Actions budget.
+
+### Open work-package audit — 2026-12-19
+
+| Repository | Open work package | Current evidence / remaining gate |
+|---|---|---|
+| Eldmere | #18 mobile-landscape immersion | Clean-mainline draft PR #21 carries the fallback and HUD work; first CI exposed two issues now corrected, but no green rerun or physical-phone acceptance. Original creator-made archive remains unavailable. |
+| Sand & Steel | #329 device acceptance; #575 low-end performance and Play policy | Existing CI/source hardening is not device evidence. Real low-end device metrics, full duel, save lifecycle, offline, policy and Play Console checks remain owner/device gates. |
+| Scrap Yard Simulator | #119 between-job yard contract | Existing mill contracts are visible in ObjectiveTracker and settle through sales; PR #120 improves deterministic generation. Still needs full repeatable-contract end-to-end/UI evidence and a green Android JVM run. |
+| ScrapRush | #7 workshop milestone chain | PR #8 adds four persistent steps and reward-driven lifetime Bolt progress. Java harness/Android build not yet run. PR #5/#6 remain separate and unvalidated. |
+| Hero Trials | #9 complete-run transaction | PR #12 centralizes completion and guards duplicate callbacks in memory, but writes remain separate and lack the durable staged transaction requested by the issue. |
+| Bloomline | #4 biome mastery | Asset-provenance gap is cleared in source by removing unverified raster files and replacing with procedural/vector art. Biome mastery is not implemented; Android CI failure has no accessible job steps/logs. |
+| Frequency Z3R0 | #1 offline-ready vertical slice | Still a web prototype; offline asset audit, full quest-to-boss regression, focused typecheck and Android packaging remain open. |
+
+No open PR is currently safe to merge: feature PRs have unresolved CI or branch validation, and new Scrap Yard Dependabot PRs are 18 commits behind main. Four dependency PRs had green checks on stale bases; the others have concrete peer/API blockers recorded above. No production signing key or Play upload task was attempted.

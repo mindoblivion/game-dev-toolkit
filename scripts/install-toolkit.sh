@@ -2,14 +2,14 @@
 set -euo pipefail
 
 # Run from a checked-out game repository.
-# Default: install portable skills into this project.
+# Default: install portable skills into this project for Codex.
 # SCOPE=global installs skills for the current user across projects.
-# AGENT_PLATFORM=codex|claude-code|cursor|opencode|github-copilot selects one host.
+# AGENT_PLATFORM can override the default codex target.
 # INSTALL_REA=1 opts into REA's interactive agent/MCP setup.
 # INSTALL_SCRAPLING=1 installs the basic Scrapling parser package.
 
 SCOPE="${SCOPE:-project}"
-AGENT_PLATFORM="${AGENT_PLATFORM:-}"
+AGENT_PLATFORM="${AGENT_PLATFORM:-codex}"
 INSTALL_REA="${INSTALL_REA:-0}"
 INSTALL_SCRAPLING="${INSTALL_SCRAPLING:-0}"
 
@@ -26,7 +26,7 @@ if [[ -n "$AGENT_PLATFORM" ]]; then skill_args+=(--agent "$AGENT_PLATFORM"); fi
 
 install_skill() {
   echo
-  echo "==> Installing $1"
+  echo "==> Installing $1 for $AGENT_PLATFORM"
   npx -y skills add "$1" "${skill_args[@]}"
 }
 
@@ -50,11 +50,7 @@ else
   echo "Graphify skipped: install uv or pipx, then run uv tool install graphifyy." >&2
 fi
 if command -v graphify >/dev/null 2>&1; then
-  if [[ -n "$AGENT_PLATFORM" ]]; then
-    graphify install --platform "$AGENT_PLATFORM"
-  else
-    echo "Graphify CLI installed. Configure it with: graphify install --platform <platform>"
-  fi
+  graphify install --platform "$AGENT_PLATFORM"
 fi
 
 if [[ "$INSTALL_REA" == "1" ]]; then
@@ -72,17 +68,14 @@ else
   echo "Scrapling runtime skipped. Opt in with INSTALL_SCRAPLING=1; browser extras remain separate."
 fi
 
-cat <<'EOF'
+cat <<EOF
 
-Manual host-specific setup:
-- Taste: follow https://github.com/senlindesign/taste-skill#installation and install Playwright MCP only on a supported host.
-- REA: interactive setup can modify agent MCP configuration; review its prompts.
-- Scrapling browser fetchers need optional dependencies and browser installation.
-- Review upstream licenses and package documentation before distribution.
+Codex is the default target. Portable skills are installed at project scope.
+Restart Codex after installation.
+Run Impeccable initialization in Codex with: \$impeccable init
 
-Restart the coding agent after installation.
-Run Impeccable initialization in the agent: /impeccable init
-For Codex: $impeccable init
+Optional global installation:
+  SCOPE=global bash $0
 
 This script runs in a developer workspace. It does not install tools on GitHub or on a phone.
 EOF

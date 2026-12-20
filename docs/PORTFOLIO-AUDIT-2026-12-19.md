@@ -181,3 +181,10 @@ No open PR is currently safe to merge: feature PRs have unresolved CI or branch 
 - **War Commander:** rename PR #24 merged; CI [50614424507](https://github.com/mindoblivion/War-Commander/actions/runs/50614424507) passed. Device QA/screenshots, signing and Play closed testing remain.
 
 Do not treat a mergeable PR as validated. No failed workflow was rerun because monthly Actions capacity is constrained. Missing log blobs are unknown causes, not proof of a source defect.
+
+### Post-merge source follow-ups — 2026-12-20
+
+- **Sand & Steel:** the Colosseum-only v1.0 scope gate is now in main and blocks race entry and racing purchases while retaining owned racing records/previews. Existing source-string tests were aligned and a new release-scope test asserts the disabled entry state. These commits followed the green PR #625 checks and do not yet have a recorded post-change CI result.
+- **Eldmere:** post-merge main commit `de70f2d` improves compact HUD action accessibility and adds a Craft action. PR #21's successful CI predates this commit; the new main head needs a later validation run.
+- **Frequency Z3R0:** `d14c8c8` adds a PWA icon and landscape web manifest; it does not create an Android wrapper.
+- **Scrap Yard Simulator/ScrapRush:** latest main commits are listing/README copy-only changes. **War Commander/Bloomline Alpha:** latest main commits are README/store/device documentation updates.

@@ -188,3 +188,7 @@ Do not treat a mergeable PR as validated. No failed workflow was rerun because m
 - **Eldmere:** post-merge main commit `de70f2d` improves compact HUD action accessibility and adds a Craft action. PR #21's successful CI predates this commit; the new main head needs a later validation run.
 - **Frequency Z3R0:** `d14c8c8` adds a PWA icon and landscape web manifest; it does not create an Android wrapper.
 - **Scrap Yard Simulator/ScrapRush:** latest main commits are listing/README copy-only changes. **War Commander/Bloomline Alpha:** latest main commits are README/store/device documentation updates.
+
+### Hero Trials live Base44 source access — 2026-12-20
+
+The connected Base44 app list confirms the original app **“Hero's Trails (wip) (Copy)”** is still present (app ID `6a6e568f57eb4d23d5c00606`). However, Base44 reports the workspace is out of integration credits and has paused sandbox-bridge tools. I stopped without retrying. The GitHub recovery snapshot remains inspectable, but the live Base44 workspace cannot currently be rechecked or exported again. To resume live-source reconciliation, the owner must add Base44 integration credits or wait for renewal; no GitHub source was changed based on an assumption about the inaccessible app.

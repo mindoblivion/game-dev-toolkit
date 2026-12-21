@@ -227,3 +227,20 @@ Post-merge CI run `50697197809` passed both jobs: npm install, production build,
 ### Scrap Yard Simulator deterministic economy merged — 2026-12-21
 
 PR #120 is now merged to main as `584ca3ec7ce53f98cab07ede2b44dea41cb58317`. Its deterministic mill-contract and market-forecast generation, including explicit production day seeds and deterministic helper defaults, are on main. The latest main CI run `50682967449` passed Android Kotlin compilation, Android JVM unit tests, web Vitest, production Vite build, dependency audit, Play listing and privacy-policy checks. This supersedes the older unresolved JVM failure for the previous main revision. Physical-device acceptance and Play Console acceptance remain separate gates.
+
+## Portfolio checkpoint — 2026-12-21
+
+This is a source/CI checkpoint, not a claim that every title is physically tested or Play-approved.
+
+| Repository / game | Current engineering evidence | Remaining release gate |
+|---|---|---|
+| Eldmere RPG | PR #21 merged; post-merge web tests, landscape Chromium smoke/perf, Android debug/rehearsal build and emulator launch all passed (runs 50697197809 / 50697197746). | Physical Android landscape/touch acceptance; production-key AAB. |
+| Scrap Yard Simulator | PR #120 merged; main CI 50682967449 passed Android Kotlin compile/JVM tests, Vitest, web build, dependency audit, listing and privacy checks. | Physical-device acceptance and final Play Console checks. |
+| Sand & Steel | Latest main CI revealed one TypeScript union-narrowing error and five stale Circus-scope assertions. Fixed the narrowing and updated tests to match the Colosseum-only release contract; fresh Environment + Android rehearsal runs were queued/in progress at the checkpoint. | Confirm fresh CI green, then device career/combat/save acceptance; production signing and Console remain separate. |
+| War Commander (formerly USA Commander) | Main CI 50685148345 passed; latest full Android release-quality evidence remains run 50365795041, including APK/AAB rehearsal and signer/manifest checks. | Confirm immutable package ID `com.phatass.usacommander` before first upload; production upload-key workflow, physical-device acceptance and Console. |
+| Frequency Z3R0 | Main quality gate 50686091962 passed tests/lint/build/audit. | Still web-only: localize remote media, resolve typecheck backlog, add Android wrapper, then device and Play gates. |
+| ScrapRush / Hoard Survival | PR #11 is the conflict-resolved workshop chain; main Android run 50682945576 failed but its log blob is unavailable. PRs #5 and #6 remain draft. | Identify current Android failure from a retained log; run harness/build; device pause and workshop acceptance. No merge claim. |
+| Hero Trials: Horde Survivor | PR #12 contains recovered-source lifecycle, save and run-completion work; latest recovered-source run 50588035277 failed and its log blob is unavailable. | Diagnose failure, reconcile complete source to main, then verify web and Android packaging. |
+| Bloomline | PRs #1/#3/#5 remain open/draft; latest biome-mastery Android CI 50697036570 failed and its log blob is unavailable. | Diagnose Android build/test failure, validate stacked PRs, then device gameplay and release gates. |
+
+**Actions budget:** no new runs were manually dispatched as part of this checkpoint; the Sand & Steel runs were automatic push-triggered checks after source/test corrections. No production signing secrets were created or changed.

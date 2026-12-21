@@ -333,3 +333,9 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 - Extended draft PR #10 (`fix/offline-title-art-fallback`) with a 15-second loading timeout for the remotely hosted intro cinematic. If the video never becomes playable, the existing fade/finish path advances to the title screen instead of leaving an indefinite spinner. Commit `4b6c4917367d41b8201a8c25f839bbe234e500cf`.
 - PR #10 remains draft/unmerged. The latest head has no reported quality-workflow result and no local build/test was run. External player/Warden GLBs and the generic Wix image fallback remain unresolved; the app still has no Android wrapper.
 - No Actions workflow was manually dispatched; no production signing material was touched.
+
+
+### Frequency Z3R0 offline title/intro resilience merged — 2026-12-21
+
+- PR #10 merged to main as `aaf9a1652acac7cb1115ef85a87123a8058345ca`. Procedural title-card fallback now preserves the start screen when hosted key art fails; a 15-second intro-video load timeout prevents an indefinite loading screen by advancing to the title.
+- Pull-request quality run [50889937410](https://github.com/mindoblivion/Frequency-Z3R0/actions/runs/50889937410) passed npm ci, tests, lint, production build and npm audit. This does not establish offline media availability or Android readiness. Player/Warden GLBs and generic Wix image fallback remain external, and Android wrapper, broader typecheck, device and Play gates remain open.

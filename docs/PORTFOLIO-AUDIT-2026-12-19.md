@@ -246,3 +246,10 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 **Actions budget:** no new runs were manually dispatched as part of this checkpoint; the Sand & Steel runs were automatic push-triggered checks after source/test corrections. No production signing secrets were created or changed.
 
 - **Sand & Steel update (2026-12-21):** Environment gate run `50698933416` on `819cc8baff75dd2a535b6fd49b4aef018505cfff` passed typecheck, Biome, unit/surface suite, collision harness, combat harness, and production build/startup asset checks. The separate Android rehearsal run `50698933425` was still in progress at the time of this note.
+
+### Portfolio continuation — 2026-12-21 (Sand rehearsal + ScrapRush UI correction)
+
+- **Sand & Steel:** Android rehearsal run [50699122721](https://github.com/mindoblivion/Sand-and-Steel/actions/runs/50699122721) completed successfully. The full suite and typecheck passed; the temporary-signed rehearsal AAB passed signature and 16 KB compatibility checks; the APK passed signature verification; both rehearsal artifacts uploaded and temporary signing material was removed. The production-signed release job was skipped because no production key was supplied. These artifacts are not Play upload candidates. Device acceptance and owner-controlled production signing/Console gates remain.
+- **ScrapRush PR #11:** added a safe-area-aware, responsive five-tab Workshop layout. The PROJECTS tab now shares computed tab width, spacing and start position with its touch hitbox, preventing visual/touch geometry drift on narrow screens. Commit `9e9ab3ce0b00aba2058316fbdf749d6566041f61` is on the existing draft PR branch. No new Actions run was dispatched and the commit is not yet validated or merged.
+- **ScrapRush, Hero Trials and Bloomline:** the previously failed workflow runs still do not expose usable job logs through the available GitHub connection. No root cause is asserted and no speculative merge was made. ScrapRush #11 remains draft; Hero Trials #12 and Bloomline #1/#3/#5 remain gated on reliable validation.
+- **Actions budget:** no manual workflow run was dispatched during this continuation.

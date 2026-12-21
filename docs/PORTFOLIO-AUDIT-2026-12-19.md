@@ -283,3 +283,10 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 - Static geometry inspection found 1,718 / 1,340 / 2,140 / 2,022 vertices respectively, with 1,666 / 1,330 / 2,218 / 2,090 faces. All four OBJ files declare their matching MTL file; every referenced face index is valid and every used material name is present in its paired MTL. Bounds are finite and ground-origin Y is zero for all four props.
 - The scatter list and model-load list both contain the same 33 prop identifiers; the resume scatter creates 56 instances. This inspection did not parse the assets with LibGDX ObjLoader, render them, or prove Android packaging/performance. PR #10 remains draft and unmerged because its Android build failed with unavailable logs; static OBJ consistency is not a substitute for the required Android build.
 - No new Actions run was dispatched. No production signing material was touched.
+
+
+### ScrapRush Workshop project-chain source trace — 2026-12-21
+
+- Reviewed the current PR #11 source path from collection through persistence: Scrap gems increment both run and lifetime Scrap; elite Brute defeats increment the lifetime elite counter; Bolts earned from Foreman and run payout paths increment the lifetime Bolt counter; project claims are one-time, ordered, grant the listed reward and serialize through the meta save block.
+- The Workshop tab's draw geometry and touch hitboxes use the same two-column card calculations, and the claim handler persists successful rewards via `saveRun()`. The narrow-screen five-tab row uses one shared computed geometry for rendering and touch.
+- This is a source trace only, not an Android runtime/build result. PR #11 remains draft/unmerged pending a valid Android build and harness run; no Actions workflow was dispatched.

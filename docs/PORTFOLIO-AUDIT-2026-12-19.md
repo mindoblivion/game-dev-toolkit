@@ -272,3 +272,6 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 - Updated draft PR [#12](https://github.com/mindoblivion/Hero-Trials-Horde-Survivor/pull/12) on `fix/audio-lifecycle-rebased` (head `e60d3509424c985b6a3f7a303a5b318d2375f199`).
 - Completion journal reads and writes now reject arrays, unsupported schema versions, and mismatched completion IDs. Added an integration regression test that verifies unsupported/malformed journals are preserved and not replayed.
 - This is source-level hardening only. No CI run or local Android validation has been performed for this follow-up; PR #12 remains draft and unmerged pending lint, typecheck, tests, build and device acceptance.
+
+
+- **Hero Trials validation recheck (2026-12-21):** PR #12 head `e60d3509424c985b6a3f7a303a5b318d2375f199` automatically received recovered-source run [50748783230](https://github.com/mindoblivion/Hero-Trials-Horde-Survivor/actions/runs/50748783230), which failed. The single job is marked failed, but the job-log blob returns `BlobNotFound`; no failing step or root cause can be established. The added journal-schema guard and regression test are therefore unvalidated. PR #12 remains draft; do not merge.

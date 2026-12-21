@@ -275,3 +275,11 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 
 
 - **Hero Trials validation recheck (2026-12-21):** PR #12 head `e60d3509424c985b6a3f7a303a5b318d2375f199` automatically received recovered-source run [50748783230](https://github.com/mindoblivion/Hero-Trials-Horde-Survivor/actions/runs/50748783230), which failed. The single job is marked failed, but the job-log blob returns `BlobNotFound`; no failing step or root cause can be established. The added journal-schema guard and regression test are therefore unvalidated. PR #12 remains draft; do not merge.
+
+
+### ScrapRush Blender wave-3 asset inspection — 2026-12-21
+
+- Reviewed draft PR #10's four new OBJ/MTL pairs (hero bot, turret nest, energy pylon, scrap drone) and the arena integration in `feat/blender-wave3-props`.
+- Static geometry inspection found 1,718 / 1,340 / 2,140 / 2,022 vertices respectively, with 1,666 / 1,330 / 2,218 / 2,090 faces. All four OBJ files declare their matching MTL file; every referenced face index is valid and every used material name is present in its paired MTL. Bounds are finite and ground-origin Y is zero for all four props.
+- The scatter list and model-load list both contain the same 33 prop identifiers; the resume scatter creates 56 instances. This inspection did not parse the assets with LibGDX ObjLoader, render them, or prove Android packaging/performance. PR #10 remains draft and unmerged because its Android build failed with unavailable logs; static OBJ consistency is not a substitute for the required Android build.
+- No new Actions run was dispatched. No production signing material was touched.

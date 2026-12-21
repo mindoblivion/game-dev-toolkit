@@ -265,3 +265,10 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 
 
 - **Merge follow-up (2026-12-21):** PR #9's pull-request quality run `50748375684` completed successfully: `npm ci`, music and persistence smoke tests, lint, production build and `npm audit --audit-level=low` all passed. PR #9 was marked ready and squash-merged as `bcb100de10186b73c2f46012065e4c72f8851fe4`. No post-merge push run was returned by the workflow lookup; the successful PR run is the validation evidence.
+
+
+### Hero Trials transaction-journal hardening — 2026-12-21
+
+- Updated draft PR [#12](https://github.com/mindoblivion/Hero-Trials-Horde-Survivor/pull/12) on `fix/audio-lifecycle-rebased` (head `e60d3509424c985b6a3f7a303a5b318d2375f199`).
+- Completion journal reads and writes now reject arrays, unsupported schema versions, and mismatched completion IDs. Added an integration regression test that verifies unsupported/malformed journals are preserved and not replayed.
+- This is source-level hardening only. No CI run or local Android validation has been performed for this follow-up; PR #12 remains draft and unmerged pending lint, typecheck, tests, build and device acceptance.

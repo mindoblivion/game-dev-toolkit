@@ -290,3 +290,10 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 - Reviewed the current PR #11 source path from collection through persistence: Scrap gems increment both run and lifetime Scrap; elite Brute defeats increment the lifetime elite counter; Bolts earned from Foreman and run payout paths increment the lifetime Bolt counter; project claims are one-time, ordered, grant the listed reward and serialize through the meta save block.
 - The Workshop tab's draw geometry and touch hitboxes use the same two-column card calculations, and the claim handler persists successful rewards via `saveRun()`. The narrow-screen five-tab row uses one shared computed geometry for rendering and touch.
 - This is a source trace only, not an Android runtime/build result. PR #11 remains draft/unmerged pending a valid Android build and harness run; no Actions workflow was dispatched.
+
+
+### Hero Trials retryable completion guard — 2026-12-21
+
+- Draft PR #12 now releases its in-memory completion claim when any durable save/profile/history write fails. A later terminal callback can retry the same completion ID; the existing journal and completion-ID checks keep recovery idempotent.
+- Added a guard regression test for claim, duplicate rejection, release and reclaim. Commits `bf86911`, `6ef0b04`, and `704b65a` on `fix/audio-lifecycle-rebased`.
+- No workflow run was returned for the new head, and no local test/build was executed. PR #12 remains draft/unmerged; validation is still required.

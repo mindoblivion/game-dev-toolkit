@@ -211,3 +211,9 @@ Duelz's play-money-only claim and current lack of real-money deposits/cashout ar
 **Repository-location exception:** the separate **Scrapyard Singularity** project referenced in prior planning is not present as a standalone repository in the 14-repository inventory visible to this GitHub connection. No code was guessed or changed for it. Its repository may be under another owner/account or still need to be created/imported; it remains outside the verified board until its source location is available.
 
 ScrapRush clarification: PR #10 (four original Blender wave-3 props) is also open as draft after its Android build failed without accessible job logs; it is not merged. PR #11 remains the resolved workshop-chain path, and #5/#6 are draft until validation.
+
+### War Commander repository identity and release gate — 2026-12-20
+
+The former `mindoblivion/USA-Commander` repository now resolves to the canonical `mindoblivion/War-Commander` repository. Its main branch currently has a recent README-only commit (`395e52e`); no workflow run was attached to that documentation commit. The latest recorded full release-quality run in `PLAY.md` remains `50365795041` on `44f4fe6d6ef4` (Dec 18), and it passed the Android offline bundle, unit tests, release lint, APK/AAB packaging, ephemeral signer checks, 16 KB checks and merged-manifest permission validation.
+
+Important unresolved owner decision: the Android package ID remains `com.phatass.usacommander`. `PLAY.md` explicitly says confirm it before first Play upload because it cannot be changed after publication. Do not silently rename it; confirm whether the existing package is already registered or must be retained before any upload. Production signing and Play Console declarations remain owner-controlled, and device acceptance/screenshots remain unverified.

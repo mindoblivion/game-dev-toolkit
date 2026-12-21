@@ -326,3 +326,10 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 - Found a concrete offline resilience gap: the title screen depended on a Base44-hosted PNG with no image-load fallback. Added a procedural CSS/grid title-card fallback on draft PR #10 (`fix/offline-title-art-fallback`, commit `4cff23e44cc19792a24f9b808463a562804e5328`). Start controls remain rendered when the key-art request fails.
 - This is a narrow mitigation, not full media localization. The intro cinematic and player/Warden GLBs still depend on Base44-hosted URLs; the generic Wix image fallback also remains external. Those dependencies block an offline-ready Android release until assets are archived, rights/dependencies verified, and runtime references localized or consciously retained with tested network behavior.
 - PR #10 is draft and source-only. No local build/test was run; keep unmerged until the normal quality workflow and offline/device checks pass.
+
+
+### Frequency Z3R0 intro loading resilience — 2026-12-21
+
+- Extended draft PR #10 (`fix/offline-title-art-fallback`) with a 15-second loading timeout for the remotely hosted intro cinematic. If the video never becomes playable, the existing fade/finish path advances to the title screen instead of leaving an indefinite spinner. Commit `4b6c4917367d41b8201a8c25f839bbe234e500cf`.
+- PR #10 remains draft/unmerged. The latest head has no reported quality-workflow result and no local build/test was run. External player/Warden GLBs and the generic Wix image fallback remain unresolved; the app still has no Android wrapper.
+- No Actions workflow was manually dispatched; no production signing material was touched.

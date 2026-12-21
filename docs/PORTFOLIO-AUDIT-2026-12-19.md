@@ -253,3 +253,12 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 - **ScrapRush PR #11:** added a safe-area-aware, responsive five-tab Workshop layout. The PROJECTS tab now shares computed tab width, spacing and start position with its touch hitbox, preventing visual/touch geometry drift on narrow screens. Commit `9e9ab3ce0b00aba2058316fbdf749d6566041f61` is on the existing draft PR branch. No new Actions run was dispatched and the commit is not yet validated or merged.
 - **ScrapRush, Hero Trials and Bloomline:** the previously failed workflow runs still do not expose usable job logs through the available GitHub connection. No root cause is asserted and no speculative merge was made. ScrapRush #11 remains draft; Hero Trials #12 and Bloomline #1/#3/#5 remain gated on reliable validation.
 - **Actions budget:** no manual workflow run was dispatched during this continuation.
+
+
+### Frequency Z3R0 local-save test hardening — 2026-12-21
+
+- Opened draft PR [#9](https://github.com/mindoblivion/Frequency-Z3R0/pull/9) (`test/harden-local-save-selection`), head `9775926080418652106cada5880ad5c7125708c6`.
+- Removed stale cloud-save terminology from the timestamp selector, which now explicitly describes the local-snapshot comparison contract.
+- Added smoke assertions for non-numeric timestamps and equal-timestamp tie behavior. The selector's existing deterministic behavior is unchanged.
+- PR #9 is not merged; automated CI has not yet been confirmed for this head. Frequency Z3R0 remains web-only with remote media localization, broader typecheck, Android wrapper, device and Play gates outstanding.
+- No workflow was manually dispatched.

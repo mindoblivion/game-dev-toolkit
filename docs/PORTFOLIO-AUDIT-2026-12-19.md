@@ -244,3 +244,5 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 | Bloomline | PRs #1/#3/#5 remain open/draft; latest biome-mastery Android CI 50697036570 failed and its log blob is unavailable. | Diagnose Android build/test failure, validate stacked PRs, then device gameplay and release gates. |
 
 **Actions budget:** no new runs were manually dispatched as part of this checkpoint; the Sand & Steel runs were automatic push-triggered checks after source/test corrections. No production signing secrets were created or changed.
+
+- **Sand & Steel update (2026-12-21):** Environment gate run `50698933416` on `819cc8baff75dd2a535b6fd49b4aef018505cfff` passed typecheck, Biome, unit/surface suite, collision harness, combat harness, and production build/startup asset checks. The separate Android rehearsal run `50698933425` was still in progress at the time of this note.

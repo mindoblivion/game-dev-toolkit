@@ -304,3 +304,9 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 - **ScrapRush PR #10:** Rechecked current draft head `54e1f014e4dc9560a2c8dee1cc196b622554841a`. The four wave-3 OBJ/MTL assets and their model identifiers remain consistently wired into the model-load list and scatter list; no new source defect was established from the static review. The prior Android build failure still has no accessible job-step log. No LibGDX runtime parse, Android packaging or device render validation is claimed; keep draft/unmerged.
 - **Bloomline:** Latest Android run `50697036570` still reports a single failed job with no steps or retrievable log. Repeated historical failures exist, but absent logs do not establish a common root cause. PR #1/#3/#5 remain gated; do not guess at a fix or merge.
 - **Validation and release policy:** No manual Actions run was dispatched. No production signing keys or secrets were created or changed. Physical-device acceptance and owner-controlled Play Console tasks remain separate from code/CI.
+
+### ScrapRush outstanding maintenance PR review — 2026-12-21
+
+- Reviewed open PR #5: `runBestStormTime` now clamps corrupt, non-finite and out-of-range persisted values to the 30-day ceiling; its migration harness covers NaN, positive/negative infinity and a valid unchanged value.
+- Reviewed open PR #6: Android pause now persists an in-progress Settings slider value before clearing the drag pointer, and resets furnace hold-to-confirm progress so backgrounding cannot complete an interrupted hold. Device acceptance checklist includes both interruption cases.
+- These are focused, plausible correctness fixes, but the PRs remain open. This review did not execute the Java migration harness or Android build; merge only after the repository's normal quality gate is green.

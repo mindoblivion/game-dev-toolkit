@@ -319,3 +319,10 @@ This is a source/CI checkpoint, not a claim that every title is physically teste
 - **ScrapRush PRs #10/#11:** Confirmed current heads remain `54e1f014e4dc9560a2c8dee1cc196b622554841a` and `9e9ab3ce0b00aba2058316fbdf749d6566041f61` respectively; no new successful Android validation is available. Keep both draft/unmerged.
 - **Bloomline PRs #1/#3/#5:** Re-reviewed startup hydration/retry, music/audio lifecycle cleanup, and biome mastery claims. No additional definite source defect was established. The existing Android failure still lacks accessible job-step logs; do not guess at a fix or merge the stacked changes without validation.
 - **Validation discipline:** No workflow was manually dispatched. No production signing material was created or changed. Device and Play Console gates remain separate from engineering/CI.
+
+
+### Frequency Z3R0 — offline title fallback work (2026-12-21)
+
+- Found a concrete offline resilience gap: the title screen depended on a Base44-hosted PNG with no image-load fallback. Added a procedural CSS/grid title-card fallback on draft PR #10 (`fix/offline-title-art-fallback`, commit `4cff23e44cc19792a24f9b808463a562804e5328`). Start controls remain rendered when the key-art request fails.
+- This is a narrow mitigation, not full media localization. The intro cinematic and player/Warden GLBs still depend on Base44-hosted URLs; the generic Wix image fallback also remains external. Those dependencies block an offline-ready Android release until assets are archived, rights/dependencies verified, and runtime references localized or consciously retained with tested network behavior.
+- PR #10 is draft and source-only. No local build/test was run; keep unmerged until the normal quality workflow and offline/device checks pass.
